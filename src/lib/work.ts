@@ -18,22 +18,13 @@ export const caseStudies: CaseStudy[] = [
     published: true,
   },
   {
-    slug: "otl-fitness",
-    name: "OTL Fitness",
-    kicker: "AI operating system",
-    blurb:
-      "First external consulting client. Replaced a gym owner's admin workload with a stack of Claude skills, n8n workflows, and a custom dashboard. Free beta.",
-    stack: ["Claude skills", "n8n", "Supabase"],
-    published: false,
-  },
-  {
     slug: "adobe-creek-retreat",
     name: "Adobe Creek Retreat",
     kicker: "STR booking operations",
     blurb:
-      "Family short-term rental in Fredericksburg, TX. My wife hosts; I built the booking + guest ops stack underneath. Same pattern as Rancho, adapted for STR.",
-    stack: ["Next.js", "n8n", "Stripe (future)"],
-    published: false,
+      "Family short-term rental on 25 acres in Fredericksburg, TX. My wife hosts; I built the booking + guest ops stack underneath. Rancho pattern, adapted for STR.",
+    stack: ["Next.js", "n8n", "Claude skills"],
+    published: true,
   },
   {
     slug: "styer-mortgage",
@@ -42,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
     blurb:
       "My own mortgage brokerage site. Custom HTML/CSS/JS, built with Claude Code, replacing a WordPress install that was slow and plugin-bloated.",
     stack: ["HTML/CSS/JS", "Netlify", "Claude Code"],
-    published: false,
+    published: true,
   },
 ];
 

@@ -1,7 +1,7 @@
 # astyer-site — Current Context
 
-**Last updated:** 2026-04-20 (end of Phase 2, batch 1)
-**Status:** Live at astyer-site.vercel.app. Phase 2 first batch shipped.
+**Last updated:** 2026-04-20 (end of Phase 2, batch 2)
+**Status:** Live at astyer-site.vercel.app. 15 static routes deployed.
 
 ## What this is
 
@@ -39,22 +39,21 @@ Three audiences served by one homepage:
 - `/contact` — Calendly + email
 - `/loanos` — full product page (three pillars, rules, fit check, waitlist)
 - `/writing` — full Substack feed page
-- `/work` — gallery of 4 case studies (1 published: Rancho Moonrise)
-- `/systems` — gallery of 7 systems (1 published: Daily Briefing)
+- `/work` — gallery of 3 case studies (all 3 published: Rancho Moonrise, Adobe Creek Retreat, Styer Mortgage). OTL Fitness removed at Adam's direction.
+- `/systems` — gallery of 7 systems (4 published: Daily Briefing, Contract Received, Arive → Supabase Sync, Inbound Email Parser)
 
 ## Active blockers / open questions
 
 - **Substack URL:** `astyer.substack.com` redirects to a dead profile. Live publication appears to be `playwithheart.substack.com` ("Playing With Heart"). Feed URL needs Adam's confirmation — single constant at top of `src/lib/substack.ts`.
 - **Screenshots:** Still needed for Phase 2 final polish. Full list in `ARCHITECTURE.md`.
 
-## What's next (Phase 2 batch 2)
+## What's next
 
 Priority order:
-1. Confirm + fix Substack feed URL
-2. Write remaining case studies: OTL Fitness, Adobe Creek Retreat, Styer Mortgage (in that order)
-3. Write remaining system deep-dives: Contract Received, Arive → Supabase sync, Inbound Email Parser (prioritize these three — they're the most differentiated)
-4. Capture screenshots and swap placeholders
-5. Favicon + OG image (generate with `next/og` — reuse mono aesthetic)
+1. Confirm + fix Substack feed URL (`astyer.substack.com` → `playwithheart.substack.com`?)
+2. Write remaining 3 system deep-dives: LoanOS Email Automation Dashboard, Weekly Rate Update, Claude Skills Catalog
+3. Capture screenshots and swap the `[screenshot placeholder]` tiles for real images (homepage Featured Systems, /loanos dashboard preview, every system deep-dive's hero tile)
+4. Favicon + OG image (generate with `next/og` — reuse mono aesthetic)
 
 ## Don't touch without asking
 

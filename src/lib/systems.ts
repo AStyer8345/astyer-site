@@ -24,7 +24,7 @@ export const systems: System[] = [
     metric: "~3 min per contract",
     blurb:
       "Paste an executed purchase contract. Out comes the reply-all email, the Salesforce updates, and a task list.",
-    published: false,
+    published: true,
   },
   {
     slug: "arive-supabase-sync",
@@ -33,7 +33,7 @@ export const systems: System[] = [
     metric: "New loan + status streams",
     blurb:
       "Two workflows mirror every loan and status change from the LOS into Supabase, so LoanOS can run its own world.",
-    published: false,
+    published: true,
   },
   {
     slug: "inbound-email-parser",
@@ -42,7 +42,7 @@ export const systems: System[] = [
     metric: "~40 emails / week",
     blurb:
       "Any email to my domain lands in a pipeline that classifies, summarizes, logs, and routes it before I even see it.",
-    published: false,
+    published: true,
   },
   {
     slug: "loanos-email-automation",

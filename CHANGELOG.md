@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-04-20 (Phase 2 — batch 2)
+
+- Removed OTL Fitness from `/work` (per Adam — nothing built there yet)
+- Wrote case studies: **Adobe Creek Retreat** + **Styer Mortgage** (both published)
+- Wrote system deep-dives: **Contract Received**, **Arive → Supabase Sync**, **Inbound Email Parser** (all published)
+- `/work` now has 3 published case studies (1 placeholder removed)
+- `/systems` now has 4 published deep-dives (out of 7 total)
+- Total static routes: 15 (up from 10)
+
 ## 2026-04-20 (Phase 2 — batch 1)
 
 - Built full `/loanos` product page: hero, three pillars (Contacts, Pipeline, Drip Campaigns), screenshot placeholder, house rules, fit check, waitlist CTA
