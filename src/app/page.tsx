@@ -2,6 +2,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { SubstackFeed } from "@/components/substack-feed";
 
 const proofStrip = [
   { name: "Styer Mortgage", note: "custom site, replaced WordPress" },
@@ -94,7 +95,7 @@ const selectedCases = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
   return (
     <div>
       {/* HERO */}
@@ -294,23 +295,7 @@ export default function Home() {
             subscribe →
           </a>
         </div>
-        <div className="border border-border/60 rounded-lg p-6 bg-card/40 font-mono text-sm text-muted-foreground">
-          <div className="text-xs text-muted-foreground mb-2">
-            // feed wiring in progress
-          </div>
-          <p className="leading-relaxed">
-            RSS integration ships in Phase 2. In the meantime, head over to{" "}
-            <a
-              href="https://astyer.substack.com"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              astyer.substack.com
-            </a>
-            .
-          </p>
-        </div>
+        <SubstackFeed limit={3} />
       </section>
     </div>
   );
