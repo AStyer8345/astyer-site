@@ -51,7 +51,7 @@ export const systems: System[] = [
     metric: "Drip + one-off sends",
     blurb:
       "The control surface for every automated email LoanOS sends — drip campaigns, one-off nudges, suppressions, logs.",
-    published: false,
+    published: true,
   },
   {
     slug: "weekly-rate-update",
@@ -60,7 +60,7 @@ export const systems: System[] = [
     metric: "Text + email + landing page",
     blurb:
       "Paste mortgage rates. Out comes a teaser email, a full landing page on the website, and a text-ready version for realtors.",
-    published: false,
+    published: true,
   },
   {
     slug: "claude-skills-catalog",
@@ -69,7 +69,7 @@ export const systems: System[] = [
     metric: "15+ skills in production",
     blurb:
       "A public repo of every Claude skill I use to run the business. New ones ship as the patterns stabilize.",
-    published: false,
+    published: true,
   },
 ];
 

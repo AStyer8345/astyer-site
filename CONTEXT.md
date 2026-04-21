@@ -1,7 +1,7 @@
 # astyer-site — Current Context
 
-**Last updated:** 2026-04-20 (end of Phase 2, batch 2)
-**Status:** Live at astyer-site.vercel.app. 15 static routes deployed.
+**Last updated:** 2026-04-20 (Phase 2 complete)
+**Status:** Live at astyer-site.vercel.app. 19 static routes deployed. All Phase 2 content + favicon + OG image shipped.
 
 ## What this is
 
@@ -40,20 +40,23 @@ Three audiences served by one homepage:
 - `/loanos` — full product page (three pillars, rules, fit check, waitlist)
 - `/writing` — full Substack feed page
 - `/work` — gallery of 3 case studies (all 3 published: Rancho Moonrise, Adobe Creek Retreat, Styer Mortgage). OTL Fitness removed at Adam's direction.
-- `/systems` — gallery of 7 systems (4 published: Daily Briefing, Contract Received, Arive → Supabase Sync, Inbound Email Parser)
+- `/systems` — gallery of 7 systems, **all published** (Daily Briefing, Contract Received, Arive → Supabase Sync, Inbound Email Parser, LoanOS Email Automation Dashboard, Weekly Rate Update, Claude Skills Catalog)
+- Custom favicon (`src/app/icon.svg`) and programmatic OG image (`src/app/opengraph-image.tsx`) — both in the terminal-prompt aesthetic
 
 ## Active blockers / open questions
 
 - **Substack URL:** `astyer.substack.com` redirects to a dead profile. Live publication appears to be `playwithheart.substack.com` ("Playing With Heart"). Feed URL needs Adam's confirmation — single constant at top of `src/lib/substack.ts`.
 - **Screenshots:** Still needed for Phase 2 final polish. Full list in `ARCHITECTURE.md`.
 
-## What's next
+## What's next (Phase 3 candidates)
 
-Priority order:
-1. Confirm + fix Substack feed URL (`astyer.substack.com` → `playwithheart.substack.com`?)
-2. Write remaining 3 system deep-dives: LoanOS Email Automation Dashboard, Weekly Rate Update, Claude Skills Catalog
-3. Capture screenshots and swap the `[screenshot placeholder]` tiles for real images (homepage Featured Systems, /loanos dashboard preview, every system deep-dive's hero tile)
-4. Favicon + OG image (generate with `next/og` — reuse mono aesthetic)
+Phase 2 is complete. The site is feature-shipped. What remains is content polish + optional enhancements:
+
+1. **Substack URL** — still pointing at the broken `astyer.substack.com`. One-line fix in `src/lib/substack.ts:3` once Adam confirms the right URL (likely `playwithheart.substack.com`).
+2. **Screenshot swap** — replace the `[screenshot placeholder]` tiles on homepage Featured Systems, /loanos dashboard preview, and every system deep-dive hero tile. Full capture list in `ARCHITECTURE.md`.
+3. **Custom domain** — TBD, Adam will pick when ready.
+4. **Vercel Analytics** — flip on via dashboard.
+5. **Optional Phase 3 ideas:** `/now` page (Derek Sivers style), search across case studies + systems, light-mode toggle (only if requested).
 
 ## Don't touch without asking
 

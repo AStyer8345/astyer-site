@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-04-20 (Phase 2 — batch 3, finish)
+
+- Wrote final 3 system deep-dives:
+  - LoanOS Email Automation Dashboard
+  - Weekly Rate Update
+  - Claude Skills Catalog (with sample-skills table)
+- All 7 `/systems` entries now published — gallery is fully populated
+- Replaced default Next.js favicon with custom terminal-prompt SVG (`src/app/icon.svg`) — black square, white `$_` glyph
+- Added programmatic OG image (`src/app/opengraph-image.tsx`) at 1200×630 using Geist Mono Bold fetched from the Vercel Geist GitHub repo at build time. Renders the hero copy in the same terminal aesthetic.
+- Total static routes: 19 (up from 15)
+
 ## 2026-04-20 (Phase 2 — batch 2)
 
 - Removed OTL Fitness from `/work` (per Adam — nothing built there yet)
