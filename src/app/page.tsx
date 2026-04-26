@@ -1,301 +1,322 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { SubstackFeed } from "@/components/substack-feed";
 
 const proofStrip = [
-  { name: "Styer Mortgage", note: "custom site, replaced WordPress" },
-  { name: "Rancho Moonrise", note: "venue ops + SEO" },
-  { name: "Adobe Creek Retreat", note: "STR booking systems" },
-  { name: "OTL Fitness", note: "AI operating system" },
-  { name: "LoanOS", note: "CRM for mortgage brokers" },
+  "Styer Mortgage",
+  "LoanOS",
+  "Rancho Moonrise",
+  "Adobe Creek Retreat",
+  "Client Ops",
 ];
 
-const doors = [
+const pattern = [
   {
-    label: "The Work",
-    href: "/work",
+    step: "01",
+    name: "Audit",
     blurb:
-      "Consulting. I build AI operating systems for small businesses — the kind of stuff that used to take an admin team.",
-    prompt: "$ ls ./work",
+      "Sit with the operator, watch the day, list every recurring task. The point is finding the load-bearing manual work.",
   },
   {
-    label: "The Product",
+    step: "02",
+    name: "Plan",
+    blurb:
+      "One page. What gets automated, what stays human, what we measure to know it's working. Nothing fancy.",
+  },
+  {
+    step: "03",
+    name: "Metrics baseline",
+    blurb:
+      "Capture the before — emails per week, hours on admin, time to respond, missed follow-ups. Without this, AI is theater.",
+  },
+  {
+    step: "04",
+    name: "Operating agents",
+    blurb:
+      "Ship Claude skills, n8n workflows, and small dashboards that actually run the work. Not demos. Production.",
+  },
+];
+
+const featuredProof = [
+  {
+    name: "LoanOS",
+    kind: "Product",
     href: "/loanos",
     blurb:
-      "LoanOS. A CRM built for mortgage brokers who want to run their business, not get buried by it.",
-    prompt: "$ cat ./loanos/README",
+      "A CRM built by a working broker, for brokers. Three pillars: contacts, pipeline, drip. First external tenant onboarding now.",
+    chips: ["Next.js", "Supabase", "n8n"],
   },
   {
-    label: "The Thinking",
-    href: "/writing",
+    name: "Styer Mortgage",
+    kind: "Own business",
+    href: "/work/styer-mortgage",
     blurb:
-      "Essays on Substack. Faith, systems, failure, scale — written the way I talk.",
-    prompt: "$ tail -f ./writing",
+      "Replaced an admin team with Claude skills, n8n workflows, and Supabase logs. The proof site for everything else.",
+    chips: ["Claude skills", "n8n", "Supabase"],
+  },
+  {
+    name: "Rancho Moonrise",
+    kind: "Venue ops",
+    href: "/work/rancho-moonrise",
+    blurb:
+      "Built the website, the booking ops, and the SEO + social engine for a wedding venue in Manor, TX. Running on autopilot.",
+    chips: ["Next.js", "n8n", "GBP API"],
+  },
+  {
+    name: "Adobe Creek Retreat",
+    kind: "STR ops",
+    href: "/work/adobe-creek-retreat",
+    blurb:
+      "Family STR on 25 acres in Fredericksburg. The Rancho pattern, adapted for short-term rental booking + guest ops.",
+    chips: ["Next.js", "n8n", "Claude skills"],
   },
 ];
 
 const featuredSystems = [
   {
-    slug: "daily-briefing",
     name: "Daily Briefing",
-    stack: "Claude · n8n · Supabase",
-    metric: "Runs 6am · 4 repos",
-    blurb:
-      "Every morning an HTML briefing auto-generates from 4 repos plus a GOALS file. I open the laptop, it's already waiting.",
+    slug: "daily-briefing",
+    input: "4 repos + GOALS.md",
+    process: "n8n → Claude → HTML",
+    output: "Morning brief at a fixed URL, 6am",
   },
   {
-    slug: "contract-received",
     name: "Contract Received",
-    stack: "Claude skill · Outlook · Zapier",
-    metric: "~3 min per contract",
-    blurb:
-      "Paste an executed purchase contract. Out comes the reply-all email, the Salesforce updates, and a task list.",
+    slug: "contract-received",
+    input: "Executed purchase contract",
+    process: "Claude skill → Outlook → Salesforce",
+    output: "Reply-all email + tasks in ~3 min",
   },
   {
-    slug: "arive-sync",
     name: "Arive → Supabase Sync",
-    stack: "n8n · Webhooks · Postgres",
-    metric: "New loan + status streams",
-    blurb:
-      "Two workflows mirror every loan and status change from the LOS into Supabase, so LoanOS can run its own world.",
+    slug: "arive-supabase-sync",
+    input: "Arive webhooks (loan + status)",
+    process: "n8n workflows",
+    output: "Mirrored Postgres LoanOS reads from",
   },
   {
-    slug: "inbound-email-parser",
     name: "Inbound Email Parser",
-    stack: "Cloudflare · Postmark · Claude · Supabase",
-    metric: "~40 emails / week",
-    blurb:
-      "Any email to my domain lands in a pipeline that classifies, summarizes, logs, and routes it before I even see it.",
+    slug: "inbound-email-parser",
+    input: "Anything sent to my domain",
+    process: "Cloudflare → Postmark → Claude",
+    output: "Classified, summarized, logged in Supabase",
   },
 ];
 
-const selectedCases = [
-  {
-    slug: "rancho-moonrise",
-    name: "Rancho Moonrise",
-    kicker: "venue ops + SEO",
-    blurb:
-      "Built a site, a booking system, and an SEO + social engine for a wedding venue in Manor, TX. Now running on autopilot.",
-  },
-  {
-    slug: "otl-fitness",
-    name: "OTL Fitness",
-    kicker: "AI operating system",
-    blurb:
-      "Replaced a gym owner's admin workload with a stack of Claude skills, n8n workflows, and a custom dashboard.",
-  },
-  {
-    slug: "styer-mortgage",
-    name: "Styer Mortgage",
-    kicker: "hand-rolled site",
-    blurb:
-      "Custom HTML/CSS/JS, built with Claude Code, replacing a WordPress site that was slow and full of plugins.",
-  },
-];
-
-export default async function Home() {
+export default function Home() {
   return (
     <div>
       {/* HERO */}
-      <section className="mx-auto max-w-6xl px-6 pt-20 pb-24">
-        <div className="text-xs text-muted-foreground mb-6 font-mono">
-          <span className="text-foreground">~/adam-styer</span>
-          <span> $ </span>
-          <span>whoami</span>
+      <section className="mx-auto max-w-5xl px-6 pt-24 pb-20">
+        <div className="font-mono text-xs uppercase tracking-widest text-accent mb-6">
+          Operator · Builder · Broker
         </div>
-        <h1 className="font-mono text-4xl md:text-6xl leading-[1.05] tracking-tight text-balance">
-          I replaced my admin team
-          <br />
-          with AI.
+        <h1 className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight text-balance">
+          AI operating systems
           <br />
           <span className="text-muted-foreground">
-            Now I help other operators
-            <br />
-            do the same.
+            for small business operators.
           </span>
         </h1>
-        <p className="mt-8 font-mono text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed">
-          Mortgage broker by trade. Systems builder by obsession.
-          <br />
-          Here&apos;s what I&apos;m building and how it works.
+        <p className="mt-8 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+          I&apos;m Adam Styer. Mortgage broker since 2017. I built the system in
+          my own business first — Claude skills, n8n workflows, Supabase logs —
+          then applied the same pattern to venues, short-term rentals, and a
+          CRM product called LoanOS.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
-            href="/systems"
+            href="/contact"
             className={buttonVariants({ variant: "default", size: "lg" })}
           >
-            See the systems →
+            Book a 15-minute call
           </Link>
           <Link
-            href="/contact"
+            href="/work"
             className={buttonVariants({ variant: "outline", size: "lg" })}
           >
-            Book a call
+            See the work
           </Link>
         </div>
       </section>
-
-      <Separator />
 
       {/* PROOF STRIP */}
-      <section className="mx-auto max-w-6xl px-6 py-10">
-        <div className="text-xs text-muted-foreground mb-4 font-mono">
-          // shipped, running in production
+      <section className="border-y border-border bg-card/40">
+        <div className="mx-auto max-w-5xl px-6 py-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+            Built / running
+          </div>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            {proofStrip.map((name) => (
+              <li key={name} className="text-foreground/80">
+                {name}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="grid grid-cols-2 md:grid-cols-5 gap-4 font-mono text-sm">
-          {proofStrip.map((item) => (
+      </section>
+
+      {/* THE PATTERN */}
+      <section className="mx-auto max-w-5xl px-6 py-24">
+        <div className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
+          The pattern
+        </div>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+          How an operating system gets built.
+        </h2>
+        <p className="text-base text-muted-foreground max-w-2xl mb-12 leading-relaxed">
+          Same shape every time. The stack changes per business; the sequence
+          doesn&apos;t.
+        </p>
+        <ol className="grid gap-4 md:grid-cols-4">
+          {pattern.map((p) => (
             <li
-              key={item.name}
-              className="border border-border/60 rounded-md px-3 py-3 bg-card/40"
+              key={p.step}
+              className="border border-border rounded-lg bg-card p-5"
             >
-              <div className="text-foreground">{item.name}</div>
-              <div className="text-xs text-muted-foreground mt-1">
-                {item.note}
+              <div className="font-mono text-xs text-accent mb-3">
+                {p.step}
               </div>
+              <div className="text-base font-medium mb-2">{p.name}</div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {p.blurb}
+              </p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
-      <Separator />
-
-      {/* THREE DOORS */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="font-mono text-2xl mb-2">Pick a door.</h2>
-        <p className="font-mono text-sm text-muted-foreground mb-10">
-          Depending on why you&apos;re here, one of these is for you.
-        </p>
-        <div className="grid md:grid-cols-3 gap-4">
-          {doors.map((door) => (
-            <Link
-              key={door.href}
-              href={door.href}
-              className="group block border border-border/60 rounded-lg p-6 bg-card/40 hover:bg-card/80 hover:border-border transition"
-            >
-              <div className="font-mono text-xs text-muted-foreground mb-4">
-                {door.prompt}
-              </div>
-              <div className="font-mono text-lg text-foreground mb-3 group-hover:underline underline-offset-4">
-                {door.label} →
-              </div>
-              <p className="font-mono text-sm text-muted-foreground leading-relaxed">
-                {door.blurb}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <Separator />
-
-      {/* FEATURED SYSTEMS */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      {/* FEATURED PROOF */}
+      <section className="mx-auto max-w-5xl px-6 pb-24">
         <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
           <div>
-            <h2 className="font-mono text-2xl mb-2">Featured systems</h2>
-            <p className="font-mono text-sm text-muted-foreground max-w-xl">
-              Real automations running in my business right now. Not demos.
-            </p>
-          </div>
-          <Link
-            href="/systems"
-            className="font-mono text-sm text-muted-foreground hover:text-foreground transition"
-          >
-            see all systems →
-          </Link>
-        </div>
-        <div className="grid md:grid-cols-2 gap-4">
-          {featuredSystems.map((sys) => (
-            <Card
-              key={sys.slug}
-              className="bg-card/40 border-border/60 p-0 overflow-hidden"
-            >
-              <div className="aspect-[16/9] bg-muted/30 border-b border-border/60 grid place-items-center relative">
-                <div className="font-mono text-xs text-muted-foreground">
-                  [screenshot placeholder]
-                </div>
-                <div className="absolute top-3 left-3 font-mono text-[10px] text-muted-foreground border border-border/60 rounded px-2 py-0.5 bg-background/60">
-                  {sys.stack}
-                </div>
-              </div>
-              <div className="p-5">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="font-mono text-base">{sys.name}</div>
-                  <div className="font-mono text-[10px] text-muted-foreground">
-                    {sys.metric}
-                  </div>
-                </div>
-                <p className="font-mono text-sm text-muted-foreground leading-relaxed">
-                  {sys.blurb}
-                </p>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <Separator />
-
-      {/* SELECTED CASE STUDIES */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-          <div>
-            <h2 className="font-mono text-2xl mb-2">Selected work</h2>
-            <p className="font-mono text-sm text-muted-foreground max-w-xl">
-              Small businesses I&apos;ve built systems for.
-            </p>
+            <div className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
+              Proof
+            </div>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+              Where the pattern is running.
+            </h2>
           </div>
           <Link
             href="/work"
-            className="font-mono text-sm text-muted-foreground hover:text-foreground transition"
+            className="text-sm text-muted-foreground hover:text-foreground transition"
           >
-            see all work →
+            All work →
           </Link>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
-          {selectedCases.map((cs) => (
+        <div className="grid md:grid-cols-2 gap-4">
+          {featuredProof.map((item) => (
             <Link
-              key={cs.slug}
-              href="/work"
-              className="group block border border-border/60 rounded-lg p-6 bg-card/40 hover:bg-card/80 hover:border-border transition"
+              key={item.name}
+              href={item.href}
+              className="group block border border-border rounded-lg bg-card p-6 hover:border-foreground/30 transition"
             >
-              <div className="font-mono text-xs text-muted-foreground mb-2">
-                // {cs.kicker}
+              <div className="font-mono text-xs text-muted-foreground mb-3">
+                {item.kind}
               </div>
-              <div className="font-mono text-base text-foreground mb-2 group-hover:underline underline-offset-4">
-                {cs.name} →
+              <div className="text-xl font-medium mb-3 group-hover:underline underline-offset-4 decoration-accent">
+                {item.name}
               </div>
-              <p className="font-mono text-sm text-muted-foreground leading-relaxed">
-                {cs.blurb}
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                {item.blurb}
               </p>
+              <div className="flex flex-wrap gap-2">
+                {item.chips.map((c) => (
+                  <span
+                    key={c}
+                    className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground border border-border rounded px-2 py-0.5"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      <Separator />
-
-      {/* WRITING TEASER */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-          <div>
-            <h2 className="font-mono text-2xl mb-2">From Substack</h2>
-            <p className="font-mono text-sm text-muted-foreground max-w-xl">
-              Thinking out loud. New essays when I have something worth saying.
-            </p>
+      {/* SYSTEMS — proof artifacts */}
+      <section className="border-t border-border bg-card/40">
+        <div className="mx-auto max-w-5xl px-6 py-24">
+          <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+            <div>
+              <div className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
+                Systems
+              </div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+                A few that run my business.
+              </h2>
+              <p className="text-base text-muted-foreground max-w-2xl mt-3 leading-relaxed">
+                Each is a real automation — production, not a demo.
+                Input → system → output.
+              </p>
+            </div>
+            <Link
+              href="/systems"
+              className="text-sm text-muted-foreground hover:text-foreground transition"
+            >
+              All systems →
+            </Link>
           </div>
-          <a
-            href="https://astyer.substack.com"
-            target="_blank"
-            rel="noreferrer"
-            className="font-mono text-sm text-muted-foreground hover:text-foreground transition"
+          <div className="grid md:grid-cols-2 gap-4">
+            {featuredSystems.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/systems/${s.slug}`}
+                className="group block border border-border rounded-lg bg-background p-6 hover:border-foreground/30 transition"
+              >
+                <div className="text-base font-medium mb-4 group-hover:underline underline-offset-4 decoration-accent">
+                  {s.name}
+                </div>
+                <dl className="space-y-2 text-sm">
+                  <div className="flex gap-3">
+                    <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground w-20 shrink-0 pt-0.5">
+                      Input
+                    </dt>
+                    <dd className="text-foreground/90">{s.input}</dd>
+                  </div>
+                  <div className="flex gap-3">
+                    <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground w-20 shrink-0 pt-0.5">
+                      System
+                    </dt>
+                    <dd className="text-foreground/90">{s.process}</dd>
+                  </div>
+                  <div className="flex gap-3">
+                    <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground w-20 shrink-0 pt-0.5">
+                      Output
+                    </dt>
+                    <dd className="text-foreground/90">{s.output}</dd>
+                  </div>
+                </dl>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">
+          Want this for your business?
+        </h2>
+        <p className="text-base text-muted-foreground max-w-xl mx-auto leading-relaxed mb-8">
+          If you&apos;re an operator, broker, or owner wondering where AI
+          actually fits in your day — book a short call. No pitch, just a
+          conversation about what you&apos;re trying to solve.
+        </p>
+        <div className="flex flex-wrap gap-3 justify-center">
+          <Link
+            href="/contact"
+            className={buttonVariants({ variant: "default", size: "lg" })}
           >
-            subscribe →
+            Book a 15-minute call
+          </Link>
+          <a
+            href="mailto:adam@styermortgage.com"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            adam@styermortgage.com
           </a>
         </div>
-        <SubstackFeed limit={3} />
       </section>
     </div>
   );

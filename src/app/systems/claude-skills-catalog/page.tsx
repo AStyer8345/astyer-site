@@ -27,14 +27,8 @@ const sampleSkills = [
 
 export default function ClaudeSkillsCatalogPage() {
   return (
-    <article className="mx-auto max-w-3xl px-6 py-20 font-mono">
-      <div className="text-xs text-muted-foreground mb-6">
-        <span className="text-foreground">~/adam-styer</span>
-        <span> $ </span>
-        <span>cat ./systems/{sys.slug}.md</span>
-      </div>
-
-      <div className="text-xs text-muted-foreground mb-3">// system deep-dive</div>
+    <article className="mx-auto max-w-3xl px-6 py-20">
+      <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">system deep-dive</div>
       <h1 className="text-4xl md:text-5xl leading-[1.1] tracking-tight mb-6">
         {sys.name}
       </h1>
@@ -43,25 +37,39 @@ export default function ClaudeSkillsCatalogPage() {
       </p>
 
       <div className="flex flex-wrap gap-2 mb-10">
-        <span className="text-[10px] text-muted-foreground border border-border/60 rounded px-2 py-0.5">
+        <span className="text-[10px] text-muted-foreground border border-border rounded px-2 py-0.5">
           {sys.stack}
         </span>
-        <span className="text-[10px] text-muted-foreground border border-border/60 rounded px-2 py-0.5">
+        <span className="text-[10px] text-muted-foreground border border-border rounded px-2 py-0.5">
           {sys.metric}
         </span>
       </div>
 
-      <div className="aspect-[16/9] border border-border/60 rounded-lg bg-muted/30 grid place-items-center mb-14">
-        <div className="text-xs text-muted-foreground">
-          [skills repo file tree — screenshot coming]
+      <div className="border border-border rounded-lg bg-card p-6 mb-14">
+        <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">
+          Stack
         </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm mb-6">
+          {sys.stack.split(" · ").flatMap((s, i, arr) => [
+            <span key={s} className="font-medium">{s}</span>,
+            i < arr.length - 1 ? (
+              <span key={`sep-${i}`} className="text-muted-foreground">
+                →
+              </span>
+            ) : null,
+          ])}
+        </div>
+        <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-2">
+          Cadence
+        </div>
+        <div className="text-sm">{sys.metric}</div>
       </div>
 
       <Separator className="mb-12" />
 
       <div className="space-y-12 text-base leading-relaxed">
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// the problem</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">the problem</div>
           <h2 className="text-2xl mb-5">
             Every repeated workflow was a tab in my head.
           </h2>
@@ -77,7 +85,7 @@ export default function ClaudeSkillsCatalogPage() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// the idea</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">the idea</div>
           <h2 className="text-2xl mb-5">
             One Claude skill per workflow. Versioned in git.
           </h2>
@@ -90,7 +98,7 @@ export default function ClaudeSkillsCatalogPage() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// what&apos;s in the catalog</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">what&apos;s in the catalog</div>
           <h2 className="text-2xl mb-5">A sampler.</h2>
           <ul className="space-y-2 text-sm">
             {sampleSkills.map((skill) => (
@@ -108,7 +116,7 @@ export default function ClaudeSkillsCatalogPage() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// how skills are built</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">how skills are built</div>
           <h2 className="text-2xl mb-5">The shape of a skill.</h2>
           <ol className="space-y-4 pl-0 list-none">
             <li>
@@ -154,7 +162,7 @@ export default function ClaudeSkillsCatalogPage() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// what made it work</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">what made it work</div>
           <h2 className="text-2xl mb-5">The non-obvious parts.</h2>
           <ul className="space-y-3 pl-0 list-none">
             <li>
@@ -190,7 +198,7 @@ export default function ClaudeSkillsCatalogPage() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// result</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">result</div>
           <h2 className="text-2xl mb-5">
             The skill catalog is the operating system.
           </h2>

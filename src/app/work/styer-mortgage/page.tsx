@@ -12,14 +12,8 @@ export const metadata = {
 
 export default function StyerMortgageCaseStudy() {
   return (
-    <article className="mx-auto max-w-3xl px-6 py-20 font-mono">
-      <div className="text-xs text-muted-foreground mb-6">
-        <span className="text-foreground">~/adam-styer</span>
-        <span> $ </span>
-        <span>cat ./work/{cs.slug}.md</span>
-      </div>
-
-      <div className="text-xs text-muted-foreground mb-3">// {cs.kicker}</div>
+    <article className="mx-auto max-w-3xl px-6 py-20">
+      <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">{cs.kicker}</div>
       <h1 className="text-4xl md:text-5xl leading-[1.1] tracking-tight mb-6">
         {cs.name}
       </h1>
@@ -31,7 +25,7 @@ export default function StyerMortgageCaseStudy() {
         {cs.stack.map((s) => (
           <span
             key={s}
-            className="text-[10px] text-muted-foreground border border-border/60 rounded px-2 py-0.5"
+            className="text-[10px] text-muted-foreground border border-border rounded px-2 py-0.5"
           >
             {s}
           </span>
@@ -42,7 +36,7 @@ export default function StyerMortgageCaseStudy() {
 
       <div className="space-y-12 text-base leading-relaxed">
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// problem</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">problem</div>
           <h2 className="text-2xl mb-5">
             A WordPress site I&apos;d outgrown.
           </h2>
@@ -56,7 +50,7 @@ export default function StyerMortgageCaseStudy() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// approach</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">approach</div>
           <h2 className="text-2xl mb-5">
             Strip it back to HTML, CSS, and JS.
           </h2>
@@ -75,7 +69,7 @@ export default function StyerMortgageCaseStudy() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// stack</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">stack</div>
           <h2 className="text-2xl mb-5">Boring on purpose.</h2>
           <ul className="space-y-3 pl-0 list-none">
             <li>
@@ -109,7 +103,7 @@ export default function StyerMortgageCaseStudy() {
         </section>
 
         <section>
-          <div className="text-xs text-muted-foreground mb-3">// result</div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3">result</div>
           <h2 className="text-2xl mb-5">
             Faster, cheaper, easier to change.
           </h2>

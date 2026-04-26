@@ -11,7 +11,6 @@ export const metadata = {
 const pillars = [
   {
     label: "Contacts",
-    prompt: "$ ls ./contacts",
     blurb:
       "Your whole database in one place. Borrowers, realtors, past clients. Tags, notes, last touch, next touch. No more scattered spreadsheets.",
     bullets: [
@@ -23,11 +22,10 @@ const pillars = [
   },
   {
     label: "Pipeline",
-    prompt: "$ cat ./pipeline",
     blurb:
       "Every live loan, every stage, every blocker — visible without a meeting. Built the way brokers actually think about their book, not the way LOS vendors think we should.",
     bullets: [
-      "Stage-by-stage view (App → Setup → Underwriting → CTC → Closed)",
+      "Stage-by-stage view (App → Setup → UW → CTC → Closed)",
       "Real-time Arive sync — no double entry",
       "Conditions + tasks inline with the loan",
       "Alerts on stalls, not on everything",
@@ -35,13 +33,12 @@ const pillars = [
   },
   {
     label: "Drip Campaigns",
-    prompt: "$ run ./drip",
     blurb:
       "Automatic follow-up that doesn't sound automatic. Pre-approval nurtures, DPA-eligibility campaigns, past-client annual check-ins. You write the voice once.",
     bullets: [
-      "Campaign templates (PA, DPA, Past Client, Realtor)",
+      "Templates: PA, DPA, Past Client, Realtor",
       "Enroll from any contact or pipeline row",
-      "Suppression logic (closed deal = off the PA list, automatically)",
+      "Suppression logic (closed deal = off the PA list)",
       "Logged sends, logged replies, no black box",
     ],
   },
@@ -61,25 +58,21 @@ const rules = [
     why: "Supabase backend. Export anything, anytime. No hostage-taking, no \"enterprise plan\" paywall.",
   },
   {
-    rule: "Integrations that exist because we use them.",
+    rule: "Integrations because we use them.",
     why: "Arive, Outlook, Mailchimp, Zapier, n8n. Not a marketplace of half-built connectors.",
   },
 ];
 
 export default function LoanOSPage() {
   return (
-    <div className="font-mono">
+    <div>
       {/* HERO */}
-      <section className="mx-auto max-w-6xl px-6 pt-20 pb-20">
-        <div className="text-xs text-muted-foreground mb-6">
-          <span className="text-foreground">~/adam-styer</span>
-          <span> $ </span>
-          <span>cat ./loanos/README</span>
+      <section className="mx-auto max-w-5xl px-6 pt-20 pb-20">
+        <div className="font-mono text-xs uppercase tracking-widest text-accent mb-4">
+          Product · LoanOS
         </div>
 
-        <div className="text-xs text-muted-foreground mb-4">// the product</div>
-
-        <h1 className="text-4xl md:text-6xl leading-[1.05] tracking-tight mb-6 text-balance">
+        <h1 className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight mb-6 text-balance">
           Run your pipeline.
           <br />
           <span className="text-muted-foreground">
@@ -112,9 +105,14 @@ export default function LoanOSPage() {
       <Separator />
 
       {/* THREE PILLARS */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="text-2xl mb-2">Three pillars. That&apos;s it.</h2>
-        <p className="text-sm text-muted-foreground max-w-2xl mb-12">
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <div className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
+          Three pillars
+        </div>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+          That&apos;s it.
+        </h2>
+        <p className="text-base text-muted-foreground max-w-2xl mb-12 leading-relaxed">
           Most CRMs bury you in modules you never open. LoanOS has three. If
           it&apos;s not one of these, it earns its spot or gets cut.
         </p>
@@ -123,12 +121,9 @@ export default function LoanOSPage() {
           {pillars.map((pillar) => (
             <article
               key={pillar.label}
-              className="border border-border/60 rounded-lg p-6 bg-card/40"
+              className="border border-border rounded-lg p-6 bg-card"
             >
-              <div className="text-xs text-muted-foreground mb-4">
-                {pillar.prompt}
-              </div>
-              <h3 className="text-xl mb-3">{pillar.label}</h3>
+              <h3 className="text-xl font-medium mb-3">{pillar.label}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                 {pillar.blurb}
               </p>
@@ -147,35 +142,21 @@ export default function LoanOSPage() {
 
       <Separator />
 
-      {/* SCREENSHOT PLACEHOLDER */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="text-xs text-muted-foreground mb-4">// inside the app</div>
-        <h2 className="text-2xl mb-10">What it looks like.</h2>
-        <div className="aspect-[16/9] border border-border/60 rounded-lg bg-muted/30 grid place-items-center">
-          <div className="text-center">
-            <div className="text-xs text-muted-foreground mb-2">
-              [dashboard screenshot — coming with Phase 2 assets]
-            </div>
-            <div className="text-sm text-foreground">
-              Pipeline view · Contact record · Drip campaign composer
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Separator />
-
       {/* RULES */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="text-xs text-muted-foreground mb-4">// rules of the house</div>
-        <h2 className="text-2xl mb-10">How it&apos;s built.</h2>
-        <div className="grid md:grid-cols-2 gap-6">
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <div className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
+          Rules of the house
+        </div>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-10">
+          How it&apos;s built.
+        </h2>
+        <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
           {rules.map((item) => (
             <div
               key={item.rule}
-              className="border-l-2 border-border pl-5 py-1"
+              className="border-l-2 border-accent pl-5 py-1"
             >
-              <div className="text-base text-foreground mb-2">{item.rule}</div>
+              <div className="text-base font-medium mb-2">{item.rule}</div>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {item.why}
               </p>
@@ -187,12 +168,16 @@ export default function LoanOSPage() {
       <Separator />
 
       {/* WHO IT'S FOR */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="text-xs text-muted-foreground mb-4">// fit check</div>
-        <h2 className="text-2xl mb-10">Who it&apos;s for.</h2>
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <div className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
+          Fit check
+        </div>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-10">
+          Who it&apos;s for.
+        </h2>
         <div className="grid md:grid-cols-2 gap-8 text-sm leading-relaxed">
           <div>
-            <div className="text-foreground mb-3">✓ If you&apos;re...</div>
+            <div className="font-medium mb-3">If you&apos;re...</div>
             <ul className="space-y-2 text-muted-foreground">
               <li>— A mortgage broker doing 30–200 loans a year</li>
               <li>— Using Arive (or willing to) for origination</li>
@@ -201,7 +186,7 @@ export default function LoanOSPage() {
             </ul>
           </div>
           <div>
-            <div className="text-foreground mb-3">✗ Probably not for you if...</div>
+            <div className="font-medium mb-3">Probably not for you if...</div>
             <ul className="space-y-2 text-muted-foreground">
               <li>— You need a full LOS (use Arive, Encompass, BytePro)</li>
               <li>— You&apos;ve got a 20-person enterprise team</li>
@@ -215,14 +200,11 @@ export default function LoanOSPage() {
       <Separator />
 
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-6 py-24 text-center">
-        <div className="text-xs text-muted-foreground mb-4">
-          // $ vercel deploy --invite
-        </div>
-        <h2 className="text-3xl md:text-4xl mb-6 tracking-tight">
+      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">
           Early access is open.
         </h2>
-        <p className="text-base text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed">
+        <p className="text-base text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">
           I&apos;m onboarding a small group of brokers this spring. If
           that&apos;s you, send a note — I&apos;ll get back the same day.
         </p>

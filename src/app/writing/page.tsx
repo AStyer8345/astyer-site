@@ -1,51 +1,35 @@
-import { SubstackFeed } from "@/components/substack-feed";
-import { buttonVariants } from "@/components/ui/button";
-
 export const metadata = {
   title: "Writing — Adam Styer",
   description:
-    "Essays on faith, systems, failure, scale. Published at astyer.substack.com, mirrored here.",
+    "Essays on faith, systems, failure, scale. Substack feed coming back soon.",
 };
 
 export default function WritingPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-20 font-mono">
-      <div className="text-xs text-muted-foreground mb-6">
-        <span className="text-foreground">~/adam-styer</span>
-        <span> $ </span>
-        <span>tail -f ./writing</span>
+    <div className="mx-auto max-w-3xl px-6 py-20">
+      <div className="font-mono text-xs uppercase tracking-widest text-accent mb-4">
+        Writing
       </div>
 
-      <div className="text-xs text-muted-foreground mb-3">// essays</div>
-      <h1 className="text-4xl md:text-5xl leading-[1.1] tracking-tight mb-6">
+      <h1 className="text-4xl md:text-5xl font-semibold leading-[1.1] tracking-tight mb-6 text-balance">
         Thinking out loud.
       </h1>
       <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mb-10">
-        Faith, systems, failure, scale. Written the way I talk — short
-        sentences, no fluff. Hosted on Substack, mirrored here.
+        Faith, systems, failure, scale. Short sentences, no fluff. The Substack
+        feed is being repointed — links and the live feed will return here once
+        the canonical URL is settled.
       </p>
 
-      <div className="flex flex-wrap gap-3 mb-14">
+      <div className="border border-border rounded-lg p-6 bg-card text-sm text-muted-foreground leading-relaxed">
+        Want a heads-up when essays start landing here?{" "}
         <a
-          href="https://astyer.substack.com/subscribe"
-          target="_blank"
-          rel="noreferrer"
-          className={buttonVariants({ variant: "default", size: "lg" })}
+          href="mailto:adam@styermortgage.com?subject=writing"
+          className="underline underline-offset-4 decoration-accent hover:text-foreground"
         >
-          Subscribe on Substack →
-        </a>
-        <a
-          href="https://astyer.substack.com"
-          target="_blank"
-          rel="noreferrer"
-          className={buttonVariants({ variant: "outline", size: "lg" })}
-        >
-          Visit astyer.substack.com
-        </a>
+          Send a note
+        </a>{" "}
+        and I&apos;ll add you to the list.
       </div>
-
-      <div className="text-xs text-muted-foreground mb-4">// recent posts</div>
-      <SubstackFeed />
     </div>
   );
 }
